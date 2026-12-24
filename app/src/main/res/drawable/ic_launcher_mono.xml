@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One smiling cube, for Android's single-colour themed icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#000" android:strokeWidth="4" android:strokeLineJoin="round"
+        android:pathData="M42,34 H66 A8,8 0,0 1,74 42 V66 A8,8 0,0 1,66 74 H42 A8,8 0,0 1,34 66 V42 A8,8 0,0 1,42 34 Z" />
+    <path android:fillColor="#000" android:pathData="M46,46 a3,4 0,1 0,0.01 0 Z M62,46 a3,4 0,1 0,0.01 0 Z" />
+    <path android:strokeColor="#000" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M46,60 Q54,68 62,60" />
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cubbles</string>
+    <color name="splash">#FBF6EC</color>
+    <color name="icon_background">#38788F</color>
+    <style name="Theme.Cubbles" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash</item>
+    </style>
+</resources>
