@@ -153,6 +153,17 @@ class AppBehaviourTest : PlayThrough() {
         model.onForeground()
         assertEquals("must not restart by itself", Phase.PAUSED, model.game!!.phase)
 
+        // Settings can be visited from the pause menu without losing the round.
+        compose.onNodeWithText("Settings").performClick()
+        run(200)
+        assertEquals(Screen.SETTINGS, model.screen)
+        model.back()
+        run(200)
+        assertEquals(Screen.GAME, model.screen)
+        assertEquals(Phase.PAUSED, model.game!!.phase)
+        assertEquals(left, model.game!!.round!!.remainingMs)
+        picture("paused-after-settings")
+
         model.back()
         run(100)
         compose.onNodeWithText("Continue round").performClick()

@@ -8,6 +8,7 @@ object FaceSheet {
     const val BLINK = 28
     const val JOY = 29
     const val OOPS = 30
+    const val PAUSE = 31
 
     fun cell(letter: Char) = letter - 'A'
 }

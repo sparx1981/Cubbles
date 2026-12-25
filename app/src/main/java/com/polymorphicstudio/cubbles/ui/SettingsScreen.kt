@@ -95,6 +95,7 @@ fun SettingsScreen(model: AppModel, space: Space, canShake: Boolean) {
     }
     val rules: @Composable () -> Unit = {
         Section("Rounds") {
+            if (model.game != null) Label("Changes here start with your next round.", LocalStyle.current.onPanelSoft, size = 13.sp)
             Label("Solo round length", LocalStyle.current.onPanel, bold = true)
             Choices(Settings.ROUND_LENGTHS.map { it to if (it % 60 == 0) "${it / 60} min" else "$it sec" }, s.roundSeconds, { change(s.copy(roundSeconds = it)) })
             Label("Spelling", LocalStyle.current.onPanel, bold = true)

@@ -190,7 +190,7 @@ class TrayPainter(private val style: GameStyle) {
                 cell == game.bonusCell -> skins.bonus
                 else -> skins.normal
             }
-            for (f in 0..5) cells[f] = if (hidden) FaceSheet.BLANK else FaceSheet.cell(CUBE_SET[cube].faces[f])
+            for (f in 0..5) cells[f] = if (hidden) FaceSheet.PAUSE else FaceSheet.cell(CUBE_SET[cube].faces[f])
             cubes.draw(canvas, camera, skin, cells, b.x, b.y, b.z + b.lift, b.rotation)
         }
         if (!hidden) {

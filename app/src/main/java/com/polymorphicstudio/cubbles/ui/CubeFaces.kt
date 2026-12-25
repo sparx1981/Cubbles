@@ -22,7 +22,7 @@ import kotlin.random.Random
 /** The three looks a cube can have in one style. */
 class CubeSkins(val normal: CubeSkin, val chosen: CubeSkin, val bonus: CubeSkin)
 
-/** Paints every cube face for a style: 26 letters, a blank, and the moods of the Cubble characters. */
+/** Paints every cube face for a style: 26 letters, a blank, a pause sign and the moods of the Cubble characters. */
 fun paintSkins(context: Context, style: GameStyle): CubeSkins {
     val font = ResourcesCompat.getFont(
         context,
@@ -52,6 +52,7 @@ private fun paintSheet(style: GameStyle, colors: CubeColors, font: Typeface): Bi
         when (cell) {
             in 0..25 -> paintLetter(canvas, style, colors, font, 'A' + cell)
             in FaceSheet.SMILE..FaceSheet.OOPS -> paintMood(canvas, colors, cell)
+            FaceSheet.PAUSE -> paintPause(canvas, colors)
         }
         canvas.restore()
     }
@@ -132,6 +133,12 @@ private fun paintLetter(canvas: Canvas, style: GameStyle, colors: CubeColors, fo
         paint.setShadowLayer(CELL * 0.07f, 0f, 0f, ColorUtils.setAlphaComponent(colors.edge.toArgb(), 210))
     }
     canvas.drawText(text, CELL / 2f, y, paint)
+}
+
+private fun paintPause(canvas: Canvas, colors: CubeColors) {
+    val n = CELL.toFloat()
+    val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colors.letter.toArgb() }
+    for (left in listOf(0.33f, 0.56f)) canvas.drawRoundRect(n * left, n * 0.30f, n * (left + 0.11f), n * 0.70f, n * 0.03f, n * 0.03f, ink)
 }
 
 /** The Cubbles themselves: a wide-set pair of oval eyes, freckles, and a mouth that does the acting. */
