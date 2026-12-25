@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.polymorphicstudio.cubbles.AppModel
 import com.polymorphicstudio.cubbles.GameController
 import com.polymorphicstudio.cubbles.Phase
+import com.polymorphicstudio.cubbles.Screen
 import com.polymorphicstudio.cubbles.Tone
 import com.polymorphicstudio.cubbles.engine.Mode
 
@@ -75,7 +76,7 @@ fun GameScreen(model: AppModel, game: GameController, space: Space, canShake: Bo
         when (phase) {
             Phase.READY, Phase.SHAKING, Phase.ROLLING -> ReadyPanel(model, game, canShake, action, m)
             Phase.PLAYING -> FoundPanel(game, m)
-            Phase.PAUSED -> PausePanel(model, game, action, m)
+            Phase.PAUSED -> PausePanel(model, game, action, compact = space.height < 700.dp, m)
         }
     }
 
@@ -88,7 +89,7 @@ fun GameScreen(model: AppModel, game: GameController, space: Space, canShake: Bo
             TrayView(game, model.skins, tray, buttons.takeIf { phase == Phase.PLAYING }, Modifier.size(side))
             Column(Modifier.weight(1f, fill = false).widthIn(max = 460.dp).fillMaxHeight(), Arrangement.spacedBy(if (space.short) 8.dp else 12.dp)) {
                 HudPanel(game, if (space.short) 64.dp else 92.dp, onLeave = { game.onBack(model::back) })
-                WordBar(game, if (space.short) 40.dp else 52.dp)
+                if (phase != Phase.PAUSED) WordBar(game, if (space.short) 40.dp else 52.dp)
                 middle(Modifier.weight(1f).fillMaxWidth())
                 if (phase == Phase.PLAYING) Actions(game, buttons)
             }
@@ -102,7 +103,7 @@ fun GameScreen(model: AppModel, game: GameController, space: Space, canShake: Bo
             // Always leaves room for the list, even on short phones and nearly square foldables.
             TrayView(game, model.skins, tray, null, Modifier.widthIn(max = minOf(620.dp, space.height - if (snug) 312.dp else 370.dp)).fillMaxWidth().aspectRatio(1f))
             Column(Modifier.widthIn(max = 620.dp).weight(1f), Arrangement.spacedBy(if (snug) 8.dp else 10.dp)) {
-                WordBar(game, if (snug) 42.dp else 50.dp)
+                if (phase != Phase.PAUSED) WordBar(game, if (snug) 42.dp else 50.dp)
                 middle(Modifier.weight(1f).fillMaxWidth())
                 if (phase == Phase.PLAYING) Actions(game, buttons)
             }
@@ -162,7 +163,6 @@ private fun WordBar(game: GameController, height: Dp) {
     val notice = game.notice
     val word = game.word
     val (text, color) = when {
-        game.phase == Phase.PAUSED -> "Paused" to style.onPanel
         game.phase != Phase.PLAYING -> (if (game.mode == Mode.SOLO) "Solo round" else "Practice") to style.onPanel
         game.picking -> "Pick a cube to re-roll" to style.onPanel
         word.isNotEmpty() -> word to style.onPanel
@@ -265,14 +265,17 @@ fun lengthText(seconds: Int): String = when {
 }
 
 @Composable
-private fun PausePanel(model: AppModel, game: GameController, focus: FocusRequester, modifier: Modifier) {
+private fun PausePanel(model: AppModel, game: GameController, focus: FocusRequester, compact: Boolean, modifier: Modifier) {
     val style = LocalStyle.current
-    Column(modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp, Alignment.CenterVertically)) {
-        GameButton("Carry on", game::unpause, Modifier.fillMaxWidth().focusRequester(focus), Icons.Play, Weight.PRIMARY, large = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GameButton("End round", game::finish, Modifier.weight(1f), Icons.Check, Weight.QUIET)
-            GameButton("Save and leave", model::back, Modifier.weight(1f), Icons.Home, Weight.QUIET)
+    Column(modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(if (compact) 6.dp else 10.dp, Alignment.CenterVertically)) {
+        Panel(Modifier.fillMaxWidth(), PaddingValues(horizontal = 12.dp, vertical = if (compact) 4.dp else 8.dp)) {
+            Label("No peeking! Letters are hidden while you're paused, to keep the game fair.", style.onPanel, Modifier.fillMaxWidth(), size = 13.sp, align = TextAlign.Center)
         }
-        Label("The letters are hidden while you're paused.", style.text, Modifier.fillMaxWidth(), size = 13.sp, align = TextAlign.Center)
+        GameButton("Carry on", game::unpause, Modifier.fillMaxWidth().focusRequester(focus), Icons.Play, Weight.PRIMARY, large = !compact)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GameButton("Settings", { model.click(); model.open(Screen.SETTINGS) }, Modifier.weight(1f), Icons.Settings, Weight.QUIET)
+            GameButton("End round", game::finish, Modifier.weight(1f), Icons.Check, Weight.QUIET)
+        }
+        GameButton("Save and leave", model::back, Modifier.fillMaxWidth(), Icons.Home, Weight.QUIET)
     }
 }
