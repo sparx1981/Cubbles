@@ -1,6 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+}
+
+// The upload key lives outside the repository. Point CUBBLES_KEYSTORE at a properties file holding
+// storeFile, storePassword, keyAlias and keyPassword; without it the release build is unsigned.
+val keystore = providers.environmentVariable("CUBBLES_KEYSTORE").orNull?.let { path ->
+    Properties().apply { file(path).inputStream().use(::load) }
 }
 
 android {
@@ -17,8 +25,20 @@ android {
         versionName = "1.0.0"
     }
 
+    signingConfigs {
+        if (keystore != null) {
+            create("upload") {
+                storeFile = file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
