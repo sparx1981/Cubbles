@@ -27,7 +27,9 @@ Needs JDK 21 and the Android SDK (platform 37.2). Android Studio will offer to i
 ```
 
 The tests save pictures of every screen in `app/build/screens`, and the launcher and store pictures
-in `app/build/art`. The Play Store icon and feature graphic are in `store/`.
+in `app/build/art`. Everything for the Play Store listing is in `store/`; start with `store/upload-guide.md`.
+To sign a release, set `CUBBLES_KEYSTORE` to a properties file outside the repository with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 
 ## Where things are
 

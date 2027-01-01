@@ -85,6 +85,10 @@ class StoreArtTest {
             sky(320, 180)
             cubes(Camera(tilt, 18f).apply { fit(3.8f, 1.6f, 1.2f, 4f, 8f, 312f, 164f) }, friends(0.95f) + name(-0.75f))
         }
+        save("play_tv_banner", 1280, 720) {
+            sky(1280, 720)
+            cubes(Camera(tilt, 18f).apply { fit(3.8f, 1.6f, 1.2f, 16f, 32f, 1248f, 656f) }, friends(0.95f) + name(-0.75f))
+        }
         save("play_feature", 1024, 500) {
             sky(1024, 500)
             cubes(Camera(tilt, 18f).apply { fit(3.95f, 1.6f, 1.2f, 90f, 40f, 844f, 420f) }, friends(0.95f) + name(-0.75f))
