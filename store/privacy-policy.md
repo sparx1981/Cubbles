@@ -5,7 +5,8 @@ Last updated: 1 January 2027
 Cubbles is made by Polymorphic Studio.
 
 **We do not collect, store or share any personal information.** The app has no accounts, adverts,
-analytics or purchases, and it does not connect to the internet.
+analytics or in-app purchases, and it does not connect to the internet. If you buy the app, Google Play handles the
+payment; we do not receive your card details.
 
 **What stays on your device.** Your settings, scores, level and any round in progress are saved on
 your device. If you have Android's backup turned on, Android may include them in your own backup,

@@ -24,7 +24,7 @@ PLAY YOUR WAY
 • UK spelling, US spelling or both
 • Adjust music, sound and vibration
 
-No ads, no accounts, no purchases, and it works offline.
+No ads, no accounts, no in-app purchases, and it works offline.
 
 Play on phone, tablet, Android TV with your remote, and Android Auto while parked.
 

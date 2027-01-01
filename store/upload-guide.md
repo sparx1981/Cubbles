@@ -6,8 +6,12 @@ password manager. Never put them in the code project. If lost, you must ask Goog
 
 ## 1. Create the app
 In [Play Console](https://play.google.com/console): **Create app** > name "Cubbles: 3D Word Cubes",
-language English (United Kingdom), **Game**, **Free**. Accept the declarations.
+language English (United Kingdom), **Game**, **Paid**. Accept the declarations.
 Leave **Play App Signing** on (the default).
+
+**Pricing** (Monetise with Play > Products > App pricing): set your price; tax category "Digital app
+sales"; free trial off. You need a payments profile. Once published as free, an app can't become paid.
+Closed testers may have to buy a paid app; internal testers don't.
 
 ## 2. Store listing (Grow > Store presence > Main store listing)
 Copy the text from `listing.md`, then upload:
@@ -33,7 +37,7 @@ Check each answer is still true before you submit.
 | Ads | No |
 | App access | All functionality is available without special access |
 | Data safety | Does not collect or share any user data |
-| Content rating | Category Game; "No" to violence, sex, drugs, gambling, user interaction and purchases |
+| Content rating | Category Game; "No" to violence, sex, drugs, gambling, user interaction and in-app purchases |
 | Rude words | The dictionary filters slurs, but may contain mild or crude words. Answer the language questions with that in mind |
 | Target age | 13 and over is simplest; including children brings the Families policy rules |
 | Government, financial, health | No / none |
